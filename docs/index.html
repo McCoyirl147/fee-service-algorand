@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorand Intelligence API — Pay-Per-Call ASA Audits &amp; Wallet Risk Scoring</title>
+<meta name="description" content="Pay-per-call Algorand ASA audits and wallet risk scoring for developers and AI agents. No accounts, no API keys. 3 free calls a day, then 0.1 ALGO per call.">
+<meta property="og:title" content="Algorand Intelligence API">
+<meta property="og:description" content="Pay-Per-Call Algorand ASA Audits &amp; Wallet Risk Scoring — No Accounts, No API Keys">
+<meta property="og:url" content="https://mccoyirl147.github.io/fee-service-algorand/">
+<link rel="canonical" href="https://mccoyirl147.github.io/fee-service-algorand/">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#111821; --panel2:#0e141c; --border:#1f2a37;
+    --text:#e6edf3; --muted:#8b98a8; --accent:#2dd4bf; --accent2:#38bdf8; --warn:#fbbf24;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.nav{border-bottom:1px solid var(--border);background:rgba(11,15,20,.85);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:700;letter-spacing:.2px;color:var(--text)}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);margin-left:18px;font-size:.95rem}
+  .hero{padding:72px 0 40px;background:radial-gradient(800px 300px at 20% 0%,rgba(45,212,191,.12),transparent 60%),radial-gradient(700px 300px at 90% 10%,rgba(56,189,248,.10),transparent 60%)}
+  .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin:18px 0 14px;letter-spacing:-.02em}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:600;border:1px solid var(--border)}
+  .btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent)}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.08)}
+  .btn.ghost{color:var(--text);background:var(--panel)}
+  .btn.ghost:hover{text-decoration:none;border-color:var(--accent)}
+  section{padding:44px 0;border-top:1px solid var(--border)}
+  h2{font-size:1.6rem;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:1.05rem;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .card p{color:var(--muted);margin:6px 0 0}
+  code{font-family:var(--mono);font-size:.9em;background:#0a1017;border:1px solid var(--border);border-radius:6px;padding:1px 6px;word-break:break-all}
+  .method{display:inline-block;font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--accent);border:1px solid rgba(45,212,191,.4);border-radius:6px;padding:1px 6px;margin-right:6px}
+  .tabs{display:flex;gap:6px;margin-bottom:0}
+  .tab{background:var(--panel);color:var(--muted);border:1px solid var(--border);border-bottom:none;border-radius:10px 10px 0 0;padding:8px 14px;cursor:pointer;font:inherit;font-size:.92rem}
+  .tab.active{color:var(--text);background:var(--panel2);border-color:var(--accent)}
+  .codeblock{position:relative;background:var(--panel2);border:1px solid var(--border);border-radius:0 12px 12px 12px}
+  pre{margin:0;padding:18px;overflow:auto;font-family:var(--mono);font-size:.88rem;line-height:1.55}
+  pre code{background:none;border:none;padding:0;word-break:normal}
+  .copy{position:absolute;top:10px;right:10px;background:var(--panel);color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.8rem;cursor:pointer}
+  .copy:hover{color:var(--text);border-color:var(--accent)}
+  .hidden{display:none}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;background:var(--panel2)}
+  tr:last-child td{border-bottom:none}
+  .price{font-weight:700;color:var(--accent);white-space:nowrap}
+  ol.steps{padding-left:20px;color:var(--muted)}
+  ol.steps li{margin:6px 0}
+  ol.steps strong{color:var(--text)}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:10px 16px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0}
+  footer{border-top:1px solid var(--border);padding:30px 0 40px;color:var(--muted);font-size:.9rem}
+  @media (max-width:640px){nav a{margin-left:10px}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">Algorand <span>Intelligence</span> API</div>
+    <nav>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#endpoints">Endpoints</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/McCoyirl147/fee-service-algorand">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span> Live on Algorand Mainnet · App ID 3780553713</div>
+    <h1>Pay-Per-Call Algorand ASA Audits &amp; Wallet Risk Scoring — <em>No Accounts, No API Keys</em></h1>
+    <p class="lead">On-chain intelligence for developers, traders' tooling and autonomous AI agents. Check any Algorand Standard Asset for clawback, freeze and manager controls, holder concentration and a 0–100 risk score, or pull a wallet's balances, assets and recent activity. Try 3 calls a day free, then pay per call in ALGO and prove it with a transaction ID.</p>
+    <div class="cta">
+      <a class="btn primary" href="#quickstart">Start in 30 seconds</a>
+      <a class="btn ghost" href="https://2.29.111.151/algo-api/v1/asa-audit/31566704">Try a live USDC audit</a>
+      <a class="btn ghost" href="https://2.29.111.151/algo-api/llms.txt">llms.txt for agents</a>
+    </div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why developers and agents use it</h2>
+    <p class="sub">Built for machines that need an answer now, without signing up for anything.</p>
+    <div class="grid">
+      <div class="card"><h3>No accounts, no API keys</h3><p>Payment is the credential. Send ALGO on mainnet, pass the transaction ID in <code>X-Algo-Txid</code>, and you're in.</p></div>
+      <div class="card"><h3>ASA risk audit</h3><p>Name, unit, supply, decimals, clawback / freeze / manager / reserve flags, top-10 holder concentration, creator holdings and a 0–100 risk score.</p></div>
+      <div class="card"><h3>Wallet intelligence</h3><p>ALGO balance, minimum balance, opted-in ASA count, created apps and assets, and the last 10 transactions.</p></div>
+      <div class="card"><h3>Agent-native</h3><p><a href="https://2.29.111.151/algo-api/llms.txt">/llms.txt</a> and an <a href="https://2.29.111.151/algo-api/openapi.json">OpenAPI 3 spec</a> let AI agents discover pricing and endpoints on their own. CORS is open.</p></div>
+      <div class="card"><h3>Verifiable payments</h3><p>Every payment is checked on-chain against the creator wallet of mainnet app <code>3780553713</code>, with replay protection so each transaction is credited once.</p></div>
+      <div class="card"><h3>Plain JSON over HTTPS</h3><p>Simple GET requests. Works from curl, Python, JavaScript, or any agent framework.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2>Quickstart</h2>
+    <p class="sub">Base URL: <code>https://2.29.111.151/algo-api</code>. Your first 3 calls each day are free, so start without paying.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="curl" role="tab">curl</button>
+      <button class="tab" data-tab="python" role="tab">Python</button>
+      <button class="tab" data-tab="agent" role="tab">AI agent (/llms.txt)</button>
+    </div>
+    <div class="codeblock">
+      <button class="copy" type="button">Copy</button>
+<pre id="snip-curl"><code># Free preview: audit USDC (asset 31566704)
+curl -s https://2.29.111.151/algo-api/v1/asa-audit/31566704
+
+# Wallet intelligence
+curl -s https://2.29.111.151/algo-api/v1/wallet-intel/BEBIBQQWRD2EQ7ZNG37QU5TKO4ET3QWTTXH3FQJDLODOKJHC3FDF3WWUQQ
+
+# After the free preview: pay in ALGO, then pass the confirmed txid
+curl -s -H "X-Algo-Txid: YOUR_CONFIRMED_PAYMENT_TXID" \
+  https://2.29.111.151/algo-api/v1/asa-audit/31566704</code></pre>
+<pre id="snip-python" class="hidden"><code>import requests
+
+BASE = "https://2.29.111.151/algo-api"
+
+# Free preview (3 calls/day per IP)
+r = requests.get(f"{BASE}/v1/asa-audit/31566704", timeout=20)
+print(r.status_code, r.json())
+
+# Paid call: reuse one txid until its credits run out
+TXID = "YOUR_CONFIRMED_PAYMENT_TXID"
+r = requests.get(
+    f"{BASE}/v1/wallet-intel/BEBIBQQWRD2EQ7ZNG37QU5TKO4ET3QWTTXH3FQJDLODOKJHC3FDF3WWUQQ",
+    headers={"X-Algo-Txid": TXID},
+    timeout=20,
+)
+if r.status_code == 402:
+    print("Payment required:", r.json())  # includes creator_address, app_id, min amount
+else:
+    print(r.json())
+    print("Credits remaining:", r.headers.get("X-Credits-Remaining"))</code></pre>
+<pre id="snip-agent" class="hidden"><code># 1. Let the agent discover the API
+curl -s https://2.29.111.151/algo-api/llms.txt
+curl -s https://2.29.111.151/algo-api/openapi.json
+
+# 2. The agent calls endpoints directly (free preview first)
+curl -s https://2.29.111.151/algo-api/v1/asa-audit/31566704
+
+# 3. On HTTP 402, the JSON body tells the agent where and how much to pay:
+#    creator_address BEBIBQQWRD2EQ7ZNG37QU5TKO4ET3QWTTXH3FQJDLODOKJHC3FDF3WWUQQ
+#    app_id 3780553713, min_amount_microalgos 100000
+#    Then it retries with:  X-Algo-Txid: &lt;confirmed txid&gt;</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="endpoints">
+  <div class="wrap">
+    <h2>Endpoints</h2>
+    <p class="sub">All endpoints are <code>GET</code> and return JSON, except <code>/llms.txt</code>.</p>
+    <table>
+      <thead><tr><th>Endpoint</th><th>Cost</th><th>What it returns</th></tr></thead>
+      <tbody>
+        <tr><td><span class="method">GET</span><a href="https://2.29.111.151/algo-api/v1/asa-audit/31566704"><code>/v1/asa-audit/{asset_id}</code></a></td><td>Free preview, then paid</td><td>ASA metadata, clawback / freeze / manager / reserve controls, top-10 holder concentration, creator holdings, 0–100 risk score.</td></tr>
+        <tr><td><span class="method">GET</span><code>/v1/wallet-intel/{address}</code></td><td>Free preview, then paid</td><td>ALGO balance, min balance, opted-in ASA count, created apps and assets, last 10 transactions.</td></tr>
+        <tr><td><span class="method">GET</span><a href="https://2.29.111.151/algo-api/healthz"><code>/healthz</code></a></td><td>Free</td><td>Service status, app ID, verified transactions, total ALGO received.</td></tr>
+        <tr><td><span class="method">GET</span><a href="https://2.29.111.151/algo-api/llms.txt"><code>/llms.txt</code></a></td><td>Free</td><td>Plain-text guide for AI agents: pricing, payment flow, endpoints.</td></tr>
+        <tr><td><span class="method">GET</span><a href="https://2.29.111.151/algo-api/openapi.json"><code>/openapi.json</code></a></td><td>Free</td><td>OpenAPI 3 specification.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">Pay only for what you use. No subscription, no minimum.</p>
+    <table>
+      <thead><tr><th>Plan</th><th>Price</th><th>Calls</th></tr></thead>
+      <tbody>
+        <tr><td>Free preview</td><td class="price">Free</td><td>3 calls per day per IP</td></tr>
+        <tr><td>Pay per call</td><td class="price">0.1 ALGO</td><td>1 call</td></tr>
+        <tr><td>Bundle</td><td class="price">1 ALGO</td><td>15 calls</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:28px">How to pay</h3>
+    <ol class="steps">
+      <li>Send ALGO on <strong>Algorand mainnet</strong> to the payment wallet below.</li>
+      <li>Wait for the transaction to be <strong>confirmed</strong>.</li>
+      <li>Call an endpoint with the header <code>X-Algo-Txid: &lt;txid&gt;</code> (or <code>?txid=&lt;txid&gt;</code>).</li>
+      <li>Reuse the same txid until its credits are used up; check <code>X-Credits-Remaining</code>. Each txid is credited once.</li>
+    </ol>
+    <dl class="kv card">
+      <dt>Payment wallet</dt><dd><code>BEBIBQQWRD2EQ7ZNG37QU5TKO4ET3QWTTXH3FQJDLODOKJHC3FDF3WWUQQ</code></dd>
+      <dt>Mainnet App ID</dt><dd><a href="https://lora.algokit.io/mainnet/application/3780553713"><code>3780553713</code></a> (the payment wallet is the app creator)</dd>
+      <dt>Accepted payment</dt><dd>A confirmed mainnet payment to the wallet of at least 100,000 microAlgos, or an app call to 3780553713 grouped with such a payment.</dd>
+      <dt>Out of credits</dt><dd>HTTP <code>402</code> with JSON payment instructions.</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Algorand Intelligence API · <a href="https://github.com/McCoyirl147/fee-service-algorand">Source on GitHub</a> · MIT License</p>
+    <p>Software and data only. Risk scores and asset or wallet data are informational and are <strong>not financial, investment or trading advice</strong>. On-chain payments are final. Use at your own risk.</p>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const ids = ['curl','python','agent'];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('active', x === t));
+    ids.forEach(id => document.getElementById('snip-' + id).classList.toggle('hidden', id !== t.dataset.tab));
+  }));
+  document.querySelector('.copy').addEventListener('click', async (e) => {
+    const visible = ids.map(id => document.getElementById('snip-' + id)).find(p => !p.classList.contains('hidden'));
+    try { await navigator.clipboard.writeText(visible.innerText); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Select & copy'; }
+    setTimeout(() => e.target.textContent = 'Copy', 1500);
+  });
+</script>
+</body>
+</html>
