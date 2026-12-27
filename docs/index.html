@@ -171,7 +171,7 @@ print(resp.json())</pre>
       <ol>
         <li>Send ALGO on <strong>Algorand mainnet</strong> to <code>BEBIBQQWRD2EQ7ZNG37QU5TKO4ET3QWTTXH3FQJDLODOKJHC3FDF3WWUQQ</code>.</li>
         <li>Wait for the transaction to be <strong>confirmed</strong>.</li>
-        <li>Call an endpoint with the header <code>X-Algo-Txid: <txid></code> (recommended) or <code>?txid=<txid></code>.</li>
+        <li>Call an endpoint with the header <code>X-Algo-Txid: YOUR_TXID</code> (recommended) or <code>?txid=YOUR_TXID</code>.</li>
         <li>Reuse the same txid until its credits are used up; check <code>X-Credits-Remaining</code>. Each txid is credited once.</li>
       </ol>
       <p class="muted">The payment wallet is the creator of mainnet app <a href="https://lora.algokit.io/mainnet/application/3780553713"><code>3780553713</code></a>. Every payment is checked on-chain, with replay protection. Accepted payments are a confirmed mainnet payment to that wallet of at least 100,000 microAlgos, or an app call to 3780553713 grouped with such a payment. If you are out of credits, the API returns HTTP <code>402</code> with JSON payment instructions, including <code>creator_address</code>, <code>app_id</code> and <code>min_amount_microalgos</code>.</p>
@@ -190,7 +190,7 @@ curl -s https://2.29.111.151/algo-api/openapi.json
 curl -s https://2.29.111.151/algo-api/v1/asa-audit/31566704
 
 # 3. On HTTP 402, follow the JSON payment instructions, then retry with:
-#    X-Algo-Txid: <confirmed txid></pre>
+#    X-Algo-Txid: YOUR_CONFIRMED_PAYMENT_TXID</pre>
       </div>
       <div class="code-wrap">
         <div class="code-bar"><span>Wallet intelligence (uses 1 free call)</span><button type="button" data-copy="code-wallet">Copy</button></div>
